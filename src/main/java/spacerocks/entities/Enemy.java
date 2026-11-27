@@ -22,6 +22,11 @@ public abstract class Enemy extends Entity {
         super.update();
     }
 
+    @Override
+    public boolean canBeHit(){
+        return true;
+    }
+
     @Override 
     public boolean willWrap(){
         return true;

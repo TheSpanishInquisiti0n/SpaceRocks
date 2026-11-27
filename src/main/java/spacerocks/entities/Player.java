@@ -54,6 +54,11 @@ public class Player extends Entity {
         sprite.draw(g, x, y, theta);
     }
 
+    @Override
+    public boolean canBeHit(){
+        return true;
+    }
+
     @Override 
     public boolean willWrap(){
         return true;

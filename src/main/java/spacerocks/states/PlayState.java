@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import spacerocks.GameContext;
+import spacerocks.entities.Bullet;
 import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
@@ -17,6 +18,7 @@ public class PlayState implements GameState {
     private final Player player;
     private final List<Entity> entities;
     private final List<Entity> spawned;//for stuff added between frames
+    private int score=0;
 
     //for keys
     private boolean  up, left, right,shooting;
@@ -30,8 +32,10 @@ public class PlayState implements GameState {
         player = new Player();
         entities = new ArrayList<>();
         spawned=new ArrayList<>();
+        for(int i=0;i<4;i++){//still temporary
+            entities.add(factory.createAsteroid());
+        }
         entities.add(factory.createUfo());
-        entities.add(factory.createAsteroid());
     }
 
     @Override 
@@ -52,9 +56,45 @@ public class PlayState implements GameState {
             entity.update();
         }
         player.update();
+        checkCollisons();
+        if(!player.isAlive()){
+            game.setState(new GameOverState(game,score));
+            return;
+        }
         entities.addAll(spawned);
         spawned.clear();
         entities.removeIf(entity->!entity.isAlive());
+    }
+
+    private void checkCollisons(){
+        for(Entity entity:entities){
+            //bullet collision
+            if(entity instanceof Bullet bullet&&bullet.isAlive()){
+                checkBullet(bullet);
+            }
+        }
+        //non-bullet collision
+        for(Entity entity:entities){
+            if(entity.canBeHit()&&entity.isAlive()&&player.collidesWith(entity)){
+                player.takeHit();
+                entity.takeHit();
+            }
+        }
+    }
+
+    private void checkBullet(Bullet bullet){
+        if(bullet.getOwner()!=player&&bullet.collidesWith(player)){
+            bullet.kill();
+            player.takeHit();
+            return;
+        }
+        for(Entity target:entities){
+            if(target!=bullet.getOwner()&&target.canBeHit()&&target.isAlive()&&bullet.collidesWith(target)){
+                bullet.kill();
+                target.takeHit();
+                return;
+            }
+        }
     }
     
     @Override 

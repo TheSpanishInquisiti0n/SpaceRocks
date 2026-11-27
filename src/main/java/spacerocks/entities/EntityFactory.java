@@ -1,8 +1,9 @@
 //will be the catch all for generating everything on the screen
-
 package spacerocks.entities;
 
 import java.util.Random;
+
+import spacerocks.GamePanel;
 
 public class EntityFactory {
     private final Random random;
@@ -35,8 +36,18 @@ public class EntityFactory {
     }
 
     private Entity.Builder enemyBuilder(String path,int size){
+        double x,y;
+        if(random.nextBoolean()){//left vs right edge
+            x=random.nextBoolean()?0:GamePanel.WIDTH;
+            y=random.nextDouble(GamePanel.HEIGHT);
+        }
+        else{//top vs bottom
+            x=random.nextDouble(GamePanel.WIDTH);
+            y=random.nextBoolean()?0:GamePanel.HEIGHT;
+        }
         return new Entity.Builder()
                 .sprite(path)
+                .position(x, y)
                 .size(size)
                 .launch(random.nextDouble(2*Math.PI),Enemy.VELOCITY);
     }

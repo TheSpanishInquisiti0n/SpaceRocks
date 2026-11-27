@@ -71,6 +71,15 @@ public abstract class Entity {
         alive = false;
     }
 
+    public void takeHit(){
+        kill();
+    }
+
+    //will be overridden dw, powerup uses this though
+    public boolean canBeHit(){
+        return false;
+    }
+
     public void wrap(){
         //fix for wrap affecting bullet
         if(this.willWrap()){
