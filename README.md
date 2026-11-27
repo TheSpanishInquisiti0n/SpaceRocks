@@ -447,3 +447,87 @@ This is what I got so far:
 
 - [ ] Write more tests as features get written, like bullets not wrapping, game over transitions, and pause/resume.
 - [ ] Load the window icon in GameWindow with getResource() so it actually shows up.
+
+## Dev Log 11/27
+
+Sam, Sam you had all semester to work on this! why isnt this more complete by now? you're gonna have to do this in a whole day now entirely dedicated to making this program work and run by Monday, thats simply irresponsible!
+
+Yeah, man. That's not lost on me, but really if we want to split hairs, WE had all semester to work on this, and this will be done in a bout of spite, not motivation. As of right now, 12:40pm on that day of our lord November 27th 2026 I am very hungover, very sick, and very delirious off of the special nasal decongestants that you can only buy in Mexico and Nyquil. I was gonna lose the day anyways, so I might as well spend it in a development environment. whatever.
+
+### Todo List
+
+- All of it
+
+### Okay, now that we have that cleared up, all the decisions we need to make to do this
+
+#### Asteroids, UFOs, and the player need powerups, here are a couple interesting ones 
+
+no subclasses, strategy pattern
+
+- asteroids/UFOs/player generally should break apart/die on 1 hit, but the first powerup will make it so that any dude with this effect (and all of its children if they exist) will take 2 hits. we can call this shield (enemies can spawn with)
+
+- the second powerup will make the enemies faster and thus harder to hit, seems interesting enough (this will only ever be applied to enemies, not the player) (enemies can spawn with, will not drop on field)
+
+- Ufo's will shoot at you on occasion, and you will shoot back. introducing: triple shot. one bullet straight ahead, the other 2 20-30 degrees plus or minus the heading of the entity that fired, ufo is gonna have to rotate its heading to aim at the player anyways so this seems easy enough to implment (enemies can spawn with)
+
+- a powerup that when something touches it, moves it to a random place on the screen while keeping its heading and velocity, does teleport do anything practical for you or enemies? no. its really just designed for chaos. its important to note that when this gets implemented, that nothing will be able to spawn with this.
+
+most powerups will also drop randomly in the game space at random intervals between 20 seconds and a minute, every entity is liable to pick up whatever. asterioids can pick up a triple shot but wont use it, its more of an inconvenience to you than a benefit to it. im gonna default on the null sprite until I bust out MSPaint to make some new sprites. entities should change color when they have a powerup, this is going to be done by just replacing the sprite on the entity with a different color, blue for shield, red for triple shot, green for extra speed, teleport wont change a color because it's instant and not continuous
+
+#### Points System (only applied to player)
+
+- 100 for defeating a big asteroid
+
+- 50 for defeating a child asteroid
+
+- 200 for defeating a UFO
+
+- 20 for picking up a powerup
+
+- 1 point per second for surviving
+
+#### Enemy Spawns
+
+- asteroids only for the first minute, then UFOs will get the chance to spawn
+
+- gonna aim for 2-5 enemies on the screen for the first 2 minutes and then every 30 seconds after that, add 1 to the upper and lower bounds of that number
+
+- powerups will start spawning after the first minute after playstate is entered
+
+pause will interrupt all of these timers so you dont run the risk of pausing the game to go do something and then immediately getting absolutely flooded with shit when you unpause
+
+#### Keys
+
+- wad (not wasd) for player controls (already implemented)
+
+- enter to go into the game from the opening screen
+
+- escape to pause the game from playstate
+
+- space to shoot
+
+- r to restart the game immediately after dying in gameoverstate
+
+- enter to reenter the opening screen from game over
+
+- maybe an easter egg keycode if I've got the time, undecided
+
+#### Misc considerations
+
+- we've got 9000 constructors for entity right now so im gonna implement a builder pattern for entity to clean things up, player will most likely have a hardcoded setup. the strategy/decorator pattern for powerups is a final decision unless I start coding that and its hell
+
+- any decision I make in this code that was not referenced here can be considered final
+
+- a bullet should be in some way tied to the entity that fired it, no bullet will be able to kill its owner
+
+- screen size is not gonna be changeable, im not messing with that
+
+- 60fps only
+
+- i'll clean up the title screen, but no animations
+
+- hitboxes will remain circles, a little bit less in diameter than the actual sprite
+
+- asteroids will split into 2 children when shot, those 2 children will be given the same speed and headings 45 degrees above and below the heading of the parent asteroid. children asteroids will not break apart into more children
+
+- that should cover it
