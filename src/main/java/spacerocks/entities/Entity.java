@@ -1,6 +1,7 @@
 package spacerocks.entities;
 
 import java.awt.Graphics2D;
+import java.util.List;
 
 import spacerocks.GamePanel;
 
@@ -11,6 +12,7 @@ public abstract class Entity {
     protected final HitBox hitBox;
     protected final Sprite sprite;
     public static final double HITBOX_SCALE=0.8; //percentage of sprite size
+    protected FireStrategy fireStrategy=new SingleShot(); //single by default, powerups will change
     
     protected Entity(Builder b){
         x=b.x;
@@ -49,6 +51,14 @@ public abstract class Entity {
         return theta;
     }
 
+    public double getDx(){
+        return dx;
+    }
+
+    public double getDy(){
+        return dy;
+    }
+
     public HitBox getHitBox(){
         return hitBox;
     }
@@ -77,6 +87,14 @@ public abstract class Entity {
             y-=GamePanel.HEIGHT;
         }
         }
+    }
+
+    public List<Bullet> shoot(EntityFactory factory){
+        return fireStrategy.fire(this,factory);
+    }
+
+    public void setFireStrategy(FireStrategy strategy){
+        this.fireStrategy=strategy;
     }
 
     public boolean collidesWith(Entity other){

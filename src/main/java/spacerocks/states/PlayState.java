@@ -16,8 +16,10 @@ public class PlayState implements GameState {
     private final EntityFactory factory;
     private final Player player;
     private final List<Entity> entities;
+    private final List<Entity> spawned;//for stuff added between frames
+
     //for keys
-    private boolean  up, left, right;
+    private boolean  up, left, right,shooting;
     private static final boolean SHOW_HITBOXES=true;
 
 
@@ -27,6 +29,7 @@ public class PlayState implements GameState {
         //not final, just for testing as we work through this
         player = new Player();
         entities = new ArrayList<>();
+        spawned=new ArrayList<>();
         entities.add(factory.createUfo());
         entities.add(factory.createAsteroid());
     }
@@ -42,10 +45,16 @@ public class PlayState implements GameState {
         if(up){
             player.thrust();
         }
+        if(shooting){
+            spawned.addAll(player.tryShoot(factory));
+        }
         for(Entity entity:entities){
             entity.update();
         }
         player.update();
+        entities.addAll(spawned);
+        spawned.clear();
+        entities.removeIf(entity->!entity.isAlive());
     }
     
     @Override 
@@ -68,6 +77,7 @@ public class PlayState implements GameState {
             case KeyEvent.VK_W -> up = true;
             case KeyEvent.VK_A -> left = true;
             case KeyEvent.VK_D -> right = true;
+            case KeyEvent.VK_SPACE->shooting=true;
         }
     }
 
@@ -77,6 +87,7 @@ public class PlayState implements GameState {
             case KeyEvent.VK_W -> up = false;
             case KeyEvent.VK_A -> left = false;
             case KeyEvent.VK_D -> right = false;
+            case KeyEvent.VK_SPACE->shooting=false;
         }
     }
 }

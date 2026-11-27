@@ -21,6 +21,19 @@ public class EntityFactory {
         return new PowerUp(new Entity.Builder().sprite(PowerUp.SPRITE).size(PowerUp.SIZE),effect);
     }
 
+    public Bullet createBullet(Entity owner, double heading){
+        double tipX=owner.getX()+Math.cos(heading)*owner.getHitBox().getRadius();
+        double tipY=owner.getY()+Math.sin(heading)*owner.getHitBox().getRadius();
+        return new Bullet(new Entity.Builder()
+                .sprite(Bullet.SPRITE)
+                .size(Bullet.SIZE)
+                .position(tipX, tipY)
+                .heading(heading)
+                .velocity(owner.getDx()+Bullet.SPEED*Math.cos(heading),
+                        owner.getDy()+Bullet.SPEED*Math.sin(heading)),
+        owner); 
+    }
+
     private Entity.Builder enemyBuilder(String path,int size){
         return new Entity.Builder()
                 .sprite(path)
