@@ -7,12 +7,17 @@ public class Player extends Entity {
     private static double TURN_SPEED = 0.08;
     private static double THRUST = 0.5;
     private static double FRICTION = 0.99; //so things take a second to slow down
+    public static final String SPRITE="/sprites/Player.png";
+    public static final int SIZE=32;
+    
     public Player(){
-        super();
+        super(new Builder().sprite(SPRITE).size(SIZE));
     }
-    public Player(double x,double y, double theta, double dx, double dy, double dtheta, double radius, String path){
-        super(x,y,theta,dx,dy,dtheta,radius,path);
+
+    public Player(Builder b){
+        super(b);
     }
+
     public void rotateLeft(){
         theta -= TURN_SPEED;
     }

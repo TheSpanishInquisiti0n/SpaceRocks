@@ -7,6 +7,9 @@
 //just kinda bullshitting here, subject to change
 package spacerocks.entities;
 
+import java.awt.Color; //for showing hitboxes during development
+import java.awt.Graphics2D;
+
 public class HitBox{
     private final Entity entity;
     private final double radius;
@@ -26,5 +29,11 @@ public class HitBox{
         double distY = entity.getY() - other.entity.getY();
         double radii = radius + other.radius;
         return distX*distX+distY*distY <= radii*radii;
+    }
+
+    public void draw(Graphics2D g){
+        int r=(int)Math.round(radius);
+        g.setColor(Color.RED);
+        g.drawOval((int)Math.round(entity.getX())-r, (int)Math.round(entity.getY())-r, 2*r, 2*r);
     }
 }

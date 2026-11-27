@@ -6,8 +6,8 @@ import java.awt.event.KeyEvent;
 import java.util.Random;
 
 import spacerocks.Fonts;
-import spacerocks.GamePanel;
 import spacerocks.GameContext;
+import spacerocks.GamePanel;
 import spacerocks.entities.EntityFactory;
 
 public class TitleState implements GameState {
@@ -35,8 +35,9 @@ public class TitleState implements GameState {
 
     @Override
     public void keyPressed(int keyCode){
-        if(keyCode ==KeyEvent.VK_ENTER){
-            game.setState(new PlayState(game, new EntityFactory(new Random())));
+        switch(keyCode){
+            case KeyEvent.VK_ENTER->game.setState(new PlayState(game, new EntityFactory(new Random())));
+            case KeyEvent.VK_ESCAPE->game.quit();
         }
     }
 

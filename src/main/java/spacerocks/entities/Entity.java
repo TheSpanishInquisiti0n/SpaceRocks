@@ -10,38 +10,28 @@ public abstract class Entity {
     protected boolean alive = true;
     protected final HitBox hitBox;
     protected final Sprite sprite;
-    //protected Constructor
-    protected Entity(){
-        this("/sprites/Player.png");
+    public static final double HITBOX_SCALE=0.8; //percentage of sprite size
+    
+    protected Entity(Builder b){
+        x=b.x;
+        y=b.y;
+        theta=b.theta;
+        dx=b.dx;
+        dy=b.dy;
+        dtheta=b.dtheta;
+        sprite=new Sprite(b.path,b.size);
+        double radius=b.radius;
+        if(radius<0){
+            radius=HITBOX_SCALE*(sprite.getWidth()+sprite.getHeight())/4.0;
+        }
+        hitBox=new HitBox(this,radius);
     }
 
-    protected Entity(String path){
-        x=GamePanel.WIDTH/2.0;
-        y=GamePanel.HEIGHT/2.0;
-        theta = 0.0;
-        dx = 0.0;
-        dy = 0.0;
-        dtheta = 0.0;
-        hitBox = new HitBox(this, 1);
-        sprite = new Sprite(path,30,30);
-    }
-
-    protected Entity(double x, double y, double theta, double dx, double dy, double dtheta, double radius, String path){
-        this.x = x;
-        this.y = y;
-        this.theta = theta;
-        this.dx = dx;
-        this.dy = dy;
-        this.dtheta = dtheta;
-        this.hitBox = new HitBox(this,radius);
-        sprite = new Sprite(path,30,30);
-    }
     //needs update method just x+dx, y+dy
     public void update(){
         x += dx;
         y+=dy;
         theta += dtheta;
-        //wrap is gonna be problematic for bullet
         wrap();
     }
 
@@ -94,5 +84,58 @@ public abstract class Entity {
     }
 
     public abstract boolean willWrap();
+
+    public static class Builder{
+        private double x=GamePanel.WIDTH/2.0;
+        private double y=GamePanel.HEIGHT/2.0;
+        private double theta=0,dx=0,dy=0,dtheta=0;
+        private double radius=-1; //default will use sprites size
+        private String path="/sprites/Null.png";
+        private int size=30;
+
+        public Builder position(double x,double y){
+            this.x=x;
+            this.y=y;
+            return this;
+        }
+
+        public Builder heading(double theta){
+            this.theta=theta;
+            return this;
+        }
+
+        public Builder velocity(double dx,double dy){
+            this.dx=dx;
+            this.dy=dy;
+            return this;
+        }
+
+        public Builder spin(double dtheta){
+            this.dtheta=dtheta;
+            return this;
+        }
+
+        public Builder launch(double theta,double speed){
+            this.theta=theta;
+            this.dx=speed*Math.cos(theta);
+            this.dy=speed*Math.sin(theta);
+            return this;
+        }
+
+        public Builder radius(double radius){
+            this.radius=radius;
+            return this;
+        }
+
+        public Builder sprite(String path){
+            this.path=path;
+            return this;
+        }
+
+        public Builder size(int size){
+            this.size=size;
+            return this;
+        }
+    }
 }
 

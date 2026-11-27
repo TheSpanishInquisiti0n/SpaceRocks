@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import spacerocks.GameContext;
 import spacerocks.GamePanel;
 import spacerocks.entities.Asteroid;
+import spacerocks.entities.Entity;
+import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
 import spacerocks.states.GameState;
 import spacerocks.states.PlayState;
@@ -29,8 +31,14 @@ public class SpaceRocksTest {
     //tests for collision
     @Test
     void overlappingHitBoxesCollide(){
-        Player a = new Player(100, 100, 0, 0, 0, 0, 10, SPRITE);
-        Player b = new Player(115, 100, 0, 0, 0, 0, 10, SPRITE);
+        Player a = new Player(new Entity.Builder()
+                .position(100, 100)
+                .radius(10)
+                .sprite(SPRITE));
+        Player b = new Player(new Entity.Builder()
+                .position(115, 100)
+                .radius(10)
+                .sprite(SPRITE));
         assertTrue(a.collidesWith(b));
         assertTrue(b.collidesWith(a));
     }
@@ -38,8 +46,14 @@ public class SpaceRocksTest {
     //same but opposite
     @Test
     void distantHitBoxesDoNotCollide(){
-        Player a = new Player(100, 100, 0, 0, 0, 0, 10, SPRITE);
-        Player b = new Player(300, 300, 0, 0, 0, 0, 10, SPRITE);
+        Player a = new Player(new Entity.Builder()
+                .position(100, 100)
+                .radius(10)
+                .sprite(SPRITE));
+        Player b = new Player(new Entity.Builder()
+                .position(300, 300)
+                .radius(10)
+                .sprite(SPRITE));
         assertFalse(a.collidesWith(b));
     }
 
@@ -47,7 +61,11 @@ public class SpaceRocksTest {
     @Test
     void playerWrapsAroundRightEdge(){
         //dx 10 -> 9.9 after friction, 795 + 9.9 = 804.9, wraps to 4.9
-        Player p = new Player(GamePanel.WIDTH - 5, 100, 0, 10, 0, 0, 10, SPRITE);
+        Player p = new Player(new Entity.Builder()
+                .position(GamePanel.WIDTH - 5, 100)
+                .velocity(10, 0)
+                .radius(10)
+                .sprite(SPRITE));
         p.update();
         assertEquals(4.9, p.getX(), 1e-9);
         assertEquals(100, p.getY(), 1e-9);
@@ -56,7 +74,7 @@ public class SpaceRocksTest {
     //all enemies dont accelerate (yet)
     @Test
     void asteroidMovesAtConstantVelocity(){
-        Asteroid a = new Asteroid(new Random(42));
+        Asteroid a = new EntityFactory(new Random(42)).createAsteroid();
         double startX = a.getX();
         double startY = a.getY();
         a.update();

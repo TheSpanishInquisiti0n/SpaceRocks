@@ -47,6 +47,7 @@ public class SpaceRocks implements GameContext{
     }
 
     public void quit(){
-        
+        loop.stop();
+        window.close();
     }
 }

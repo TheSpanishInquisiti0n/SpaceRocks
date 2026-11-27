@@ -3,7 +3,10 @@ package spacerocks.entities;
 import java.util.Random;
 
 public class Ufo extends Enemy {
-    public Ufo(Random random){
-        super("/sprites/Ufo2.png", random);
+    public static final String SPRITE="/sprites/Ufo2.png";
+    public static final int SIZE=30;
+
+    public Ufo(Builder b,Random random){
+        super(b,random);
     }
 }

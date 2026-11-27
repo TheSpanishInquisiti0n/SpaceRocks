@@ -12,12 +12,19 @@ public class EntityFactory {
     }
 
     public Asteroid createAsteroid(){
-        return new Asteroid(random);
+        return new Asteroid(enemyBuilder(Asteroid.SPRITE,Asteroid.SIZE),random);
     }
     public Ufo createUfo(){
-        return new Ufo(random);
+        return new Ufo(enemyBuilder(Ufo.SPRITE,Ufo.SIZE),random);
     }
     public PowerUp createPowerUp(PowerEffect effect){
-        return new PowerUp(effect);
+        return new PowerUp(new Entity.Builder().sprite(PowerUp.SPRITE).size(PowerUp.SIZE),effect);
+    }
+
+    private Entity.Builder enemyBuilder(String path,int size){
+        return new Entity.Builder()
+                .sprite(path)
+                .size(size)
+                .launch(random.nextDouble(2*Math.PI),Enemy.VELOCITY);
     }
 }

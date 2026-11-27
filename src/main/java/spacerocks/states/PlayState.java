@@ -18,6 +18,7 @@ public class PlayState implements GameState {
     private final List<Entity> entities;
     //for keys
     private boolean  up, left, right;
+    private static final boolean SHOW_HITBOXES=true;
 
 
     public PlayState(GameContext game, EntityFactory factory){
@@ -52,6 +53,12 @@ public class PlayState implements GameState {
         player.draw(g);
         for(Entity entity:entities){
             entity.draw(g);
+        }
+        if(SHOW_HITBOXES){
+            player.getHitBox().draw(g);
+            for(Entity entity:entities){
+                entity.getHitBox().draw(g);
+            }
         }
     }
 

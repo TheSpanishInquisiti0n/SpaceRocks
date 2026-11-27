@@ -3,8 +3,8 @@ package spacerocks.entities;
 import java.awt.Graphics2D;
 
 public class Bullet extends Entity {
-    public Bullet(){
-        super();
+    public Bullet(Builder b){
+        super(b);
     }
     @Override 
     public void draw(Graphics2D g){}
