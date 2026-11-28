@@ -106,6 +106,11 @@ public abstract class Entity {
         }
     }
 
+    //overwritten by ufo, otherwise enemies wont shoot at you
+    public List<Bullet> fireAt(Entity target,EntityFactory factory){
+        return List.of();
+    }
+
     public List<Bullet> shoot(EntityFactory factory){
         return fireStrategy.fire(this,factory);
     }

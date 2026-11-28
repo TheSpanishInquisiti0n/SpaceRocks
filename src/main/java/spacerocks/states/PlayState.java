@@ -59,6 +59,7 @@ public class PlayState implements GameState {
         }
         for(Entity entity:entities){
             entity.update();
+            spawned.addAll(entity.fireAt(player,factory));
         }
         player.update();
         checkCollisons();
