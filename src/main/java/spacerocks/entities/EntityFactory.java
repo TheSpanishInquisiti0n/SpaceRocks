@@ -12,6 +12,10 @@ public class EntityFactory {
         this.random = random;
     }
 
+    public Random getRandom(){
+        return random;
+    }
+
     public Asteroid createAsteroid(){
         return new Asteroid(enemyBuilder(Asteroid.SPRITE,Asteroid.SIZE),random,false);
     }

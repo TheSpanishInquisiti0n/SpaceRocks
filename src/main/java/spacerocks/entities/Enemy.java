@@ -4,7 +4,7 @@ import java.awt.Graphics2D;
 import java.util.Random;
 
 public abstract class Enemy extends Entity {
-    protected static double VELOCITY = 5; //not accel, constant
+    protected static double VELOCITY = 2; //not accel, constant
     protected final Random random;
 
     protected Enemy(Builder b,Random random){

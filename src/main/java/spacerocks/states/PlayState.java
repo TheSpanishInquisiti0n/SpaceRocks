@@ -10,6 +10,7 @@ import spacerocks.Fonts;
 import spacerocks.GameContext;
 import spacerocks.SpaceRocks;
 import spacerocks.entities.Bullet;
+import spacerocks.entities.Enemy;
 import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
@@ -21,6 +22,7 @@ public class PlayState implements GameState {
     private final Player player;
     private final List<Entity> entities;
     private final List<Entity> spawned;//for stuff added between frames
+    private final Spawner spawner;
     private int score=0;
     private int frames=0; 
     //edge case if you survive for 1.14 years straight the game will overflow
@@ -38,10 +40,7 @@ public class PlayState implements GameState {
         player = new Player();
         entities = new ArrayList<>();
         spawned=new ArrayList<>();
-        for(int i=0;i<4;i++){//still temporary
-            entities.add(factory.createAsteroid());
-        }
-        entities.add(factory.createUfo());
+        spawner=new Spawner(factory);
     }
 
     @Override 
@@ -79,6 +78,17 @@ public class PlayState implements GameState {
         entities.removeIf(entity->!entity.isAlive());
         entities.addAll(spawned);
         spawned.clear();
+        entities.addAll(spawner.update(frames,countEnemies(),player));
+    }
+
+    private int countEnemies(){
+        int count=0;
+        for(Entity entity:entities){
+            if(entity instanceof Enemy){
+                count++;
+            }
+        }
+        return count;
     }
 
     private void checkCollisons(){
