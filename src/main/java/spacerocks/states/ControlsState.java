@@ -63,7 +63,7 @@ public class ControlsState implements GameState{
         Fonts.drawCentered(g, "Green enemies are faster", 380+3*ROW);
         g.setColor(Color.WHITE);
         g.setFont(Fonts.HYPERSPACE.deriveFont(14f));
-        Fonts.drawCentered(g, "Big rock 100   Small rock 50   UFO 200   Power-up 20   +1 every second", 515);
+        Fonts.drawCentered(g, "Big rock 100pts   Small rock 50pts   UFO 200pts   Power-up 20pts   +1 every second", 515);
         g.setFont(Fonts.HYPERSPACE.deriveFont(16f));
         Fonts.drawCentered(g, "Press Esc/Enter to go back", 565);
     }

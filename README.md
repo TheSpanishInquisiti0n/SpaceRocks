@@ -40,8 +40,8 @@ representing the entities within the game, these will inherit from abstract clas
 possible for concepts like an enemy, where all the UFO's and Asteroids will share at
 least some common logic.
 
-## Proposed Class Structure
-Updated to reflect changes btw
+## Class Structure
+Final version, matches the code as of the end of the project
 
 ```mermaid
 ---
@@ -61,19 +61,25 @@ classDiagram
     class GameWindow
     class GamePanel
     class Fonts
+    note for Fonts "every screen and the in-game score draw their text with Fonts"
 
     %% ===== States =====
     class GameState{
         <<interface>>
     }
     class TitleState
+    class ControlsState
     class PlayState
     class PauseState
     class GameOverState
+    class Spawner
 
     %% ===== Game objects =====
     class Entity{
         <<abstract>>
+    }
+    class Builder{
+        <<nested in Entity>>
     }
     class Enemy{
         <<abstract>>
@@ -85,44 +91,82 @@ classDiagram
     class Asteroid
     class Ufo
     class PowerUp
+    class EntityFactory
+
+    %% ===== Strategies =====
+    class FireStrategy{
+        <<interface>>
+    }
+    class SingleShot
+    class TripleShot
     class PowerEffect{
         <<interface>>
     }
-    class EntityFactory
+    class ShieldEffect
+    class SpeedEffect
+    class TripleShotEffect
+    class TeleportEffect
 
     %% ===== Core relationships =====
     RunTest ..> SpaceRocks : launches
     GameContext <|.. SpaceRocks
     SpaceRocks *-- GameWindow : creates
     GameWindow *-- GamePanel : contains
+    GameWindow ..> Sprite : draws window icon with
     GamePanel --> SpaceRocks : forwards draw and keys
     SpaceRocks --> GameState : current state
 
     %% ===== States =====
     GameState <|.. TitleState
+    GameState <|.. ControlsState
     GameState <|.. PlayState
     GameState <|.. PauseState
     GameState <|.. GameOverState
     TitleState --> GameContext : changes state through
+    ControlsState --> GameContext : changes state through
     PlayState --> GameContext : changes state through
     PauseState --> GameContext : changes state through
     GameOverState --> GameContext : changes state through
-    TitleState ..> Fonts : uses
-    PauseState --> PlayState : draws behind menu
+    PauseState --> PlayState : holds and draws behind menu
 
     %% ===== What PlayState owns =====
     PlayState "1" *-- "1" Player
     PlayState "1" *-- "*" Entity : enemies, bullets, power-ups
-    PlayState --> EntityFactory : spawns entities with
+    PlayState "1" *-- "1" Spawner : asks what to spawn each frame
+    PlayState --> EntityFactory : bullets and asteroid children
+    Spawner --> EntityFactory : enemies and power-up drops
+    Spawner ..> PowerEffect : some enemies spawn with one
+
+    %% ===== Factory and builder =====
     EntityFactory ..> Asteroid : creates
     EntityFactory ..> Ufo : creates
+    EntityFactory ..> Bullet : creates
     EntityFactory ..> PowerUp : creates
-    Player ..> PowerUp : uses
-    PowerUp --> PowerEffect : delegates its effect to
+    EntityFactory ..> PowerEffect : picks random drops
+    EntityFactory ..> Builder : fills in
+    Entity ..> Builder : built from
 
     %% ===== What every Entity has =====
     Entity "1" *-- "1" HitBox
     Entity "1" *-- "1" Sprite
+    Entity --> FireStrategy : shoots with
+    Player *-- Sprite : second picture with the flame on
+    Bullet --> Entity : owner, never hurts it
+    Ufo ..> Player : aims at and shoots
+
+    %% ===== Strategy: firing =====
+    FireStrategy <|.. SingleShot
+    FireStrategy <|.. TripleShot
+    FireStrategy ..> EntityFactory : makes bullets through
+
+    %% ===== Strategy: power-ups =====
+    PowerUp --> PowerEffect : delegates its effect to
+    PowerEffect <|.. ShieldEffect
+    PowerEffect <|.. SpeedEffect
+    PowerEffect <|.. TripleShotEffect
+    PowerEffect <|.. TeleportEffect
+    PowerEffect ..> Entity : changes whoever picks it up
+    TripleShotEffect ..> TripleShot : hands out
 
     %% ===== Inheritance =====
     Entity <|-- Player
@@ -138,6 +182,8 @@ classDiagram
 |---|---|---|
 | `<<interface>>` | Interface | Defines methods that implementing classes must provide (e.g. `GameState`). |
 | `<<abstract>>` | Abstract class | Can't be created directly; only its subclasses can (e.g. `Entity`, `Enemy`). |
+| `<<nested in Entity>>` | Nested class | A class written inside another class (`Builder` lives inside `Entity` and is used as `Entity.Builder`). |
+| note | Note | A comment on the diagram, not a class (e.g. the note on `Fonts`). |
 | `<\|--` | Inheritance | The class on the right extends the class on the left (e.g. `Enemy <\|-- Asteroid`). |
 | `<\|..` | Realization | The class on the right implements the interface on the left (e.g. `GameState <\|.. PlayState`). |
 | `*--` | Composition | The owner creates and controls the other class; it lives and dies with the owner (e.g. `PlayState *-- Player`). |
