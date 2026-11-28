@@ -1,11 +1,14 @@
 package spacerocks.states;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
 
+import spacerocks.Fonts;
 import spacerocks.GameContext;
+import spacerocks.SpaceRocks;
 import spacerocks.entities.Bullet;
 import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
@@ -19,6 +22,9 @@ public class PlayState implements GameState {
     private final List<Entity> entities;
     private final List<Entity> spawned;//for stuff added between frames
     private int score=0;
+    private int frames=0; 
+    //edge case if you survive for 1.14 years straight the game will overflow
+    //I would really love to see you fucking try
 
     //for keys
     private boolean  up, left, right,shooting;
@@ -61,9 +67,18 @@ public class PlayState implements GameState {
             game.setState(new GameOverState(game,score));
             return;
         }
+        frames++;
+        if(frames%SpaceRocks.FPS==0){
+            score++;
+        }
+        for(Entity entity:entities){
+            if(!entity.isAlive()){
+                spawned.addAll(entity.breakApart(factory));
+            }
+        }
+        entities.removeIf(entity->!entity.isAlive());
         entities.addAll(spawned);
         spawned.clear();
-        entities.removeIf(entity->!entity.isAlive());
     }
 
     private void checkCollisons(){
@@ -92,6 +107,9 @@ public class PlayState implements GameState {
             if(target!=bullet.getOwner()&&target.canBeHit()&&target.isAlive()&&bullet.collidesWith(target)){
                 bullet.kill();
                 target.takeHit();
+                if(bullet.getOwner()==player&&!target.isAlive()){
+                    score+=target.getPoints();
+                }
                 return;
             }
         }
@@ -103,6 +121,9 @@ public class PlayState implements GameState {
         for(Entity entity:entities){
             entity.draw(g);
         }
+        g.setColor(Color.WHITE);
+        g.setFont(Fonts.HYPERSPACE.deriveFont(20f));
+        g.drawString("Score: "+score, 10, 25);
         if(SHOW_HITBOXES){
             player.getHitBox().draw(g);
             for(Entity entity:entities){

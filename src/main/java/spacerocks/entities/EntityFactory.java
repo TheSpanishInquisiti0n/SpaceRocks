@@ -13,8 +13,19 @@ public class EntityFactory {
     }
 
     public Asteroid createAsteroid(){
-        return new Asteroid(enemyBuilder(Asteroid.SPRITE,Asteroid.SIZE),random);
+        return new Asteroid(enemyBuilder(Asteroid.SPRITE,Asteroid.SIZE),random,false);
     }
+
+    public Asteroid createChildAsteroid(Asteroid parent,double heading){
+        double speed=Math.hypot(parent.getDx(),parent.getDy());
+        return new Asteroid(new Entity.Builder()
+            .sprite(Asteroid.SPRITE)
+            .size(Asteroid.CHILD_SIZE)
+            .position(parent.getX(), parent.getY())
+            .launch(heading,speed),
+            random,true);
+    }
+
     public Ufo createUfo(){
         return new Ufo(enemyBuilder(Ufo.SPRITE,Ufo.SIZE),random);
     }

@@ -80,6 +80,14 @@ public abstract class Entity {
         return false;
     }
 
+    public int getPoints(){
+        return 0; //will be overridden
+    }
+
+    public List<Entity> breakApart(EntityFactory factory){
+        return List.of(); //asteroid will override
+    }
+
     public void wrap(){
         //fix for wrap affecting bullet
         if(this.willWrap()){

@@ -9,7 +9,7 @@ public class Player extends Entity {
     private static double THRUST = 0.5;
     private static double FRICTION = 0.99; //so things take a second to slow down
     public static final String SPRITE="/sprites/Player.png";
-    public static final int SIZE=32;
+    public static final int SIZE=20;
     public static final int FIRE_DELAY=15;//frames
     private int cooldown=0;
     
