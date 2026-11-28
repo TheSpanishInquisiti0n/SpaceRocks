@@ -13,7 +13,6 @@ public class SpaceRocks implements GameContext{
     private final GameWindow window;
     private final Timer loop;
     private GameState currentState;
-    //grand plans here for a context class, will make the file
 
     public SpaceRocks(){
         currentState = new TitleState(this);
@@ -32,12 +31,10 @@ public class SpaceRocks implements GameContext{
         currentState = nexState;
     }
 
-    //called by GamePanel, will draw the current state once states exist
     public void draw(Graphics2D g){
         currentState.draw(g);
     }
 
-    //called by GamePanel, will pass keys to the current state once states exist
     public void keyPressed(int keyCode){
         currentState.keyPressed(keyCode);
     }

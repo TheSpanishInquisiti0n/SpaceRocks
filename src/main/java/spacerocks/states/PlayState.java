@@ -15,6 +15,7 @@ import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
 import spacerocks.entities.PowerUp;
+import spacerocks.entities.TripleShotEffect;
 
 //this is the class we might put a builder on if we hate ourselves
 public class PlayState implements GameState {
@@ -37,7 +38,6 @@ public class PlayState implements GameState {
     public PlayState(GameContext game, EntityFactory factory){
         this.game = game;
         this.factory = factory;
-        //not final, just for testing as we work through this
         player = new Player();
         entities = new ArrayList<>();
         spawned=new ArrayList<>();
@@ -153,6 +153,10 @@ public class PlayState implements GameState {
         g.setColor(Color.WHITE);
         g.setFont(Fonts.HYPERSPACE.deriveFont(20f));
         g.drawString("Score: "+score, 10, 25);
+        if(player.getTripleShotSeconds()>0){
+            g.setColor(TripleShotEffect.COLOR);
+            g.drawString("Triple shot: "+player.getTripleShotSeconds(),10,50);
+        }
         if(SHOW_HITBOXES){
             player.getHitBox().draw(g);
             for(Entity entity:entities){
@@ -164,7 +168,7 @@ public class PlayState implements GameState {
     @Override
     public void keyPressed(int keyCode){
         switch(keyCode){
-            case KeyEvent.VK_W -> up = true;
+            case KeyEvent.VK_W -> {up = true; player.setThrusting(true);}
             case KeyEvent.VK_A -> left = true;
             case KeyEvent.VK_D -> right = true;
             case KeyEvent.VK_SPACE->shooting=true;
@@ -175,7 +179,7 @@ public class PlayState implements GameState {
     @Override
     public void keyReleased(int keyCode){
         switch(keyCode){
-            case KeyEvent.VK_W -> up = false;
+            case KeyEvent.VK_W -> {up = false; player.setThrusting(false);}
             case KeyEvent.VK_A -> left = false;
             case KeyEvent.VK_D -> right = false;
             case KeyEvent.VK_SPACE->shooting=false;

@@ -2,7 +2,7 @@ package  spacerocks;
 
 
 class RunTest{
-    static void main() {
-        SpaceRocks game = new SpaceRocks();
+    public static void main(String[] args) {
+        new SpaceRocks();
     }
 }

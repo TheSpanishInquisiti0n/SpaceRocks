@@ -19,7 +19,8 @@ public class TitleState implements GameState {
 
     @Override 
     public void update(){
-        //title screen wont have any moving objects yet
+        //title screen doesn't have any moving objects
+        //required by the interface though, cant delete this
     }
     
     @Override 
@@ -31,12 +32,17 @@ public class TitleState implements GameState {
 
         g.setFont(Fonts.HYPERSPACE.deriveFont(20f));
         g.drawString("Press Enter to start", GamePanel.WIDTH/2-120, GamePanel.HEIGHT/2+20);
+
+        g.setFont(Fonts.HYPERSPACE.deriveFont(16f));
+        Fonts.drawCentered(g,"Press C for how to play",GamePanel.HEIGHT/2+60);
+        Fonts.drawCentered(g, "Press Esc to quit",GamePanel.HEIGHT/2+90);
     }
 
     @Override
     public void keyPressed(int keyCode){
         switch(keyCode){
             case KeyEvent.VK_ENTER->game.setState(new PlayState(game, new EntityFactory(new Random())));
+            case KeyEvent.VK_C->game.setState(new ControlsState(game));
             case KeyEvent.VK_ESCAPE->game.quit();
         }
     }

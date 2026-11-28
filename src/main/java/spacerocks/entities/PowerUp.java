@@ -39,6 +39,3 @@ public class PowerUp extends Entity{
         return powerEffect;
     }
 }
-
-//gonna do a strategy pattern for this, I'll include
-//files for the interface but probably not the subclasses

@@ -114,19 +114,21 @@ public abstract class Entity {
         this.y=y;
     }
 
-    protected void refreshTint(){
+    protected Color currentTint(){
         if(shield){
-            sprite.setTint(ShieldEffect.COLOR);
+            return ShieldEffect.COLOR;
         }
-        else if(fireStrategy instanceof TripleShot){
-            sprite.setTint(TripleShotEffect.COLOR);
+        if(fireStrategy instanceof TripleShot){
+            return TripleShotEffect.COLOR;
         }
-        else if(fast){
-            sprite.setTint(SpeedEffect.COLOR);
+        if(fast){
+            return SpeedEffect.COLOR;
         }
-        else{
-            sprite.setTint(null);
-        }
+        return null;
+    }
+
+    protected void refreshTint(){
+        sprite.setTint(currentTint());
     }
 
     //will be overridden dw, powerup uses this though
