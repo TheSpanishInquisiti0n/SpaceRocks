@@ -118,6 +118,7 @@ public class PlayState implements GameState {
             case KeyEvent.VK_A -> left = true;
             case KeyEvent.VK_D -> right = true;
             case KeyEvent.VK_SPACE->shooting=true;
+            case KeyEvent.VK_ESCAPE->game.setState(new PauseState(game, this));
         }
     }
 
