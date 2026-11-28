@@ -1,5 +1,6 @@
 package spacerocks.entities;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.List;
 
@@ -13,6 +14,9 @@ public abstract class Entity {
     protected final Sprite sprite;
     public static final double HITBOX_SCALE=0.8; //percentage of sprite size
     protected FireStrategy fireStrategy=new SingleShot(); //single by default, powerups will change
+    protected boolean shield=false;
+    protected boolean hadShield=false;
+    protected boolean fast=false;
     
     protected Entity(Builder b){
         x=b.x;
@@ -72,7 +76,57 @@ public abstract class Entity {
     }
 
     public void takeHit(){
+        if(shield){
+            shield=false;
+            refreshTint();
+            return;
+        }
         kill();
+    }
+
+    //Powerup effects
+    public void giveShield(){
+        shield=true;
+        hadShield=true;
+        refreshTint();
+    }
+
+    public boolean hasShield(){
+        return shield;
+    }
+
+    public void speedUp(double factor){
+        if(fast){
+            return;
+        }
+        dx*=factor;
+        dy*=factor;
+        fast=true;
+        refreshTint();
+    }
+
+    public boolean isFast(){
+        return fast;
+    }
+
+    public void teleport(double x,double y){
+        this.x=x;
+        this.y=y;
+    }
+
+    protected void refreshTint(){
+        if(shield){
+            sprite.setTint(ShieldEffect.COLOR);
+        }
+        else if(fireStrategy instanceof TripleShot){
+            sprite.setTint(TripleShotEffect.COLOR);
+        }
+        else if(fast){
+            sprite.setTint(SpeedEffect.COLOR);
+        }
+        else{
+            sprite.setTint(null);
+        }
     }
 
     //will be overridden dw, powerup uses this though
@@ -117,6 +171,7 @@ public abstract class Entity {
 
     public void setFireStrategy(FireStrategy strategy){
         this.fireStrategy=strategy;
+        refreshTint();
     }
 
     public boolean collidesWith(Entity other){

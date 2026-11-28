@@ -14,6 +14,7 @@ import spacerocks.entities.Enemy;
 import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
+import spacerocks.entities.PowerUp;
 
 //this is the class we might put a builder on if we hate ourselves
 public class PlayState implements GameState {
@@ -30,7 +31,7 @@ public class PlayState implements GameState {
 
     //for keys
     private boolean  up, left, right,shooting;
-    private static final boolean SHOW_HITBOXES=true;
+    private static final boolean SHOW_HITBOXES=false;//for debug
 
 
     public PlayState(GameContext game, EntityFactory factory){
@@ -98,12 +99,29 @@ public class PlayState implements GameState {
             if(entity instanceof Bullet bullet&&bullet.isAlive()){
                 checkBullet(bullet);
             }
+            if(entity instanceof PowerUp powerup&&powerup.isAlive()){
+                checkPowerUp(powerup);
+            }
         }
         //non-bullet collision
         for(Entity entity:entities){
-            if(entity.canBeHit()&&entity.isAlive()&&player.collidesWith(entity)){
+            if(!player.isInvulnerable()&&entity.canBeHit()&&entity.isAlive()&&player.collidesWith(entity)){
                 player.takeHit();
                 entity.takeHit();
+            }
+        }
+    }
+
+    private void checkPowerUp(PowerUp powerUp){
+        if(powerUp.collidesWith(player)){
+            powerUp.doPower(player);
+            score+=PowerUp.POINTS;
+            return;
+        }
+        for(Entity entity:entities){
+            if(entity.canBeHit()&&entity.isAlive()&&powerUp.collidesWith(entity)){
+                powerUp.doPower(entity);
+                return;
             }
         }
     }

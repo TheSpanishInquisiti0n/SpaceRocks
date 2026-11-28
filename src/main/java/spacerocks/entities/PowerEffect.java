@@ -1,5 +1,8 @@
 package spacerocks.entities;
 
+import java.awt.Color;
+
 public interface PowerEffect{
-    void apply(Player p);
+    void apply(Entity e);
+    Color getColor();
 }

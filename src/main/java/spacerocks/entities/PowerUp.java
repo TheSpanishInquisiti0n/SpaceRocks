@@ -3,13 +3,21 @@ package spacerocks.entities;
 import java.awt.Graphics2D;
 
 public class PowerUp extends Entity{
-    private PowerEffect powerEffect;
-    public static final String SPRITE="/sprites/Null.png";
-    public static final int SIZE=15;
+    public static final String SPRITE="/sprites/PowerUp.png";
+    public static final int SIZE=22;
+    public static final int POINTS=20;
+    
+    private final PowerEffect powerEffect;
 
     PowerUp(Builder b,PowerEffect effect){
         super(b);
         this.powerEffect=effect;
+        refreshTint();
+    }
+
+    @Override
+    protected void refreshTint(){
+        sprite.setTint(powerEffect.getColor());
     }
 
     @Override
@@ -22,8 +30,13 @@ public class PowerUp extends Entity{
         sprite.draw(g, x, y, theta);
     }
 
-    public void doPower(){
-        //for the strategy pattern, uses PowerEffect
+    public void doPower(Entity e){
+        powerEffect.apply(e);
+        kill();
+    }
+
+    public PowerEffect getEffect(){
+        return powerEffect;
     }
 }
 

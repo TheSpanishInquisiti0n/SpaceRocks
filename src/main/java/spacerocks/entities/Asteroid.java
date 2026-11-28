@@ -18,6 +18,14 @@ public class Asteroid extends Enemy {
         this.child=child;
     }
 
+    void inheritEffects(Asteroid parent){
+        if(parent.hadShield){
+            giveShield();
+        }
+        fast=parent.fast;
+        refreshTint();
+    }
+
     public boolean isChild(){
         return child;
     }

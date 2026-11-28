@@ -3,6 +3,8 @@ package spacerocks.entities;
 import java.awt.Graphics2D;
 import java.util.List;
 
+import spacerocks.SpaceRocks;
+
 public class Player extends Entity {
     //added per tick
     private static double TURN_SPEED = 0.08;
@@ -12,6 +14,8 @@ public class Player extends Entity {
     public static final int SIZE=20;
     public static final int FIRE_DELAY=15;//frames
     private int cooldown=0;
+    public static final int GRACE_FRAMES=SpaceRocks.FPS;//1 second
+    private int grace=0;
     
     public Player(){
         super(new Builder().sprite(SPRITE).size(SIZE));
@@ -40,6 +44,22 @@ public class Player extends Entity {
         return shoot(factory);
     }
 
+    @Override
+    public void takeHit(){
+        if(grace>0){
+            return;
+        }
+        boolean hadShieldUp=shield;
+        super.takeHit();
+        if(hadShieldUp){
+            grace=GRACE_FRAMES;
+        }
+    }
+
+    public boolean isInvulnerable(){
+        return grace>0;
+    }
+
     @Override 
     public void update(){
         dx *= FRICTION;
@@ -47,10 +67,17 @@ public class Player extends Entity {
         if(cooldown>0){
             cooldown--;
         }
+        if(grace>0){
+            grace--;
+        }
         super.update();
     }
     @Override
     public void draw(Graphics2D g){
+        //blinks when invulnerable
+        if(grace>0&&(grace/5)%2==0){
+            return;
+        }
         sprite.draw(g, x, y, theta);
     }
 

@@ -1,5 +1,6 @@
 package spacerocks.entities;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
@@ -16,7 +17,10 @@ public class Sprite{
     //I caved, having a sprite class is a good idea
     private static final Map<String, BufferedImage> cache = new HashMap<>();
     private static final Map<String,BufferedImage> scaledCache=new HashMap<>();
-    private final BufferedImage image;
+    private static final Map<String,BufferedImage> tintCache=new HashMap<>();
+    private final String key;
+    private final BufferedImage plain;
+    private BufferedImage image;
     private final int width, height;
 
     public Sprite(String path, int size){
@@ -29,7 +33,9 @@ public class Sprite{
             height=size;
             width=Math.max(1,(int)Math.round(size*(double)full.getWidth()/full.getHeight()));
         }
-        image=scaledCache.computeIfAbsent(path+"@"+size,k->scale(full,width,height));
+        key=path+"@"+size;
+        plain=scaledCache.computeIfAbsent(key, k->scale(full,width,height));
+        image=plain;
     }
 
     private static BufferedImage load(String path){
@@ -70,6 +76,31 @@ public class Sprite{
         Graphics2D g=out.createGraphics();
         g.drawImage(smooth, 0,0,null);
         g.dispose();
+        return out;
+    }
+
+    public void setTint(Color tint){
+        if(tint==null){
+            image=plain;
+            return;
+        }
+        image=tintCache.computeIfAbsent(key+"#"+Integer.toHexString(tint.getRGB()), k->tint(plain,tint));
+    }
+
+    private static BufferedImage tint(BufferedImage src,Color c){
+        BufferedImage out=new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        for(int y=0;y<src.getHeight();y++){
+            for(int x=0;x<src.getWidth();x++){
+                int argb=src.getRGB(x, y);
+                //bit shift bit shift bit shift
+                //argb = adressable red green blue
+                int a=argb>>>24;
+                int r=((argb>>16)&0xFF)*c.getRed()/255;
+                int g=((argb>>8)&0xFF)*c.getGreen()/255;
+                int b=(argb&0xFF)*c.getBlue()/255;
+                out.setRGB(x, y, (a<<24)|(r<<16)|(g<<8)|b);
+            }
+        }
         return out;
     }
 
