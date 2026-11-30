@@ -2,7 +2,6 @@ package spacerocks.states;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.event.KeyEvent;
 import java.util.Random;
 
 import spacerocks.Fonts;
@@ -11,6 +10,8 @@ import spacerocks.GamePanel;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.enemies.EnemyFactory;
 import spacerocks.entities.powerups.PowerupFactory;
+import spacerocks.gamepad.Gamepad;
+import spacerocks.gamepad.Key;
 
 public class TitleState implements GameState {
     private final GameContext game;
@@ -41,16 +42,15 @@ public class TitleState implements GameState {
     }
 
     @Override
-    public void keyPressed(int keyCode){
-        switch(keyCode){
-            case KeyEvent.VK_ENTER->game.setState(new PlayState(game, new EntityFactory(new Random()), new EnemyFactory(new Random()), new PowerupFactory(new Random())));
-            case KeyEvent.VK_C->game.setState(new ControlsState(game));
-            case KeyEvent.VK_ESCAPE->game.quit();
+    public void checkKeys(Gamepad gamepad) {
+        if (gamepad.isKeyPressedSingleTrigger(Key.ENTER)) {
+            game.setState(new PlayState(game, new EntityFactory(new Random()), new EnemyFactory(new Random()), new PowerupFactory(new Random())));
         }
-    }
-
-    @Override
-    public void keyReleased(int keyCode){
-        //wont need this
+        if (gamepad.isKeyPressedSingleTrigger(Key.ESCAPE)) {
+            game.quit();
+        }
+        if (gamepad.isKeyPressedSingleTrigger(Key.CONTROLS)) {
+            game.setState(new ControlsState(game));
+        }
     }
 }

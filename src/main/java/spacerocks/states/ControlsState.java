@@ -2,7 +2,6 @@ package spacerocks.states;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.event.KeyEvent;
 
 import spacerocks.Fonts;
 import spacerocks.GameContext;
@@ -11,6 +10,8 @@ import spacerocks.entities.powerups.ShieldEffect;
 import spacerocks.entities.powerups.SpeedEffect;
 import spacerocks.entities.powerups.TeleportEffect;
 import spacerocks.entities.powerups.TripleShotEffect;
+import spacerocks.gamepad.Gamepad;
+import spacerocks.gamepad.Key;
 
 public class ControlsState implements GameState{
     private static final int SPLIT=GamePanel.WIDTH/2;//keys on left, explanation on right
@@ -69,14 +70,9 @@ public class ControlsState implements GameState{
     }
 
     @Override
-    public void keyPressed(int keyCode){
-        if(keyCode==KeyEvent.VK_ESCAPE||keyCode==KeyEvent.VK_ENTER){
+    public void checkKeys(Gamepad gamepad) {
+        if (gamepad.isKeyPressedSingleTrigger(Key.ESCAPE) || gamepad.isKeyPressedSingleTrigger(Key.ENTER)) {
             game.setState(new TitleState(game));
         }
-    }
-
-    @Override
-    public void keyReleased(int keyCode){
-        //nothing goes here
     }
 }
