@@ -7,7 +7,7 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.JFrame;
 
-import spacerocks.entities.Asteroid;
+import spacerocks.entities.enemies.Asteroid;
 import spacerocks.entities.Sprite;
 
 class GameWindow{

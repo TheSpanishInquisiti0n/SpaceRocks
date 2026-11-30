@@ -5,14 +5,15 @@ import java.util.List;
 import java.util.Random;
 
 import spacerocks.SpaceRocks;
-import spacerocks.entities.Enemy;
+import spacerocks.entities.enemies.Enemy;
 import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.PowerEffect;
 import spacerocks.entities.ShieldEffect;
 import spacerocks.entities.SpeedEffect;
 import spacerocks.entities.TripleShotEffect;
-import spacerocks.entities.Ufo;
+import spacerocks.entities.enemies.EnemyFactory;
+import spacerocks.entities.enemies.Ufo;
 
 public class Spawner{
     //start range of enemies
@@ -36,6 +37,7 @@ public class Spawner{
     public static final double EFFECT_CHANCE=0.2;
 
     private final EntityFactory factory;
+    private EnemyFactory enemyFactory;
     private final Random random;
     private int countdown; //frames until next spawn
     private int powerUpCountdown=POWERUP_START; //same as above but for powers
@@ -44,6 +46,10 @@ public class Spawner{
         this.factory=factory;
         this.random=factory.getRandom();
         countdown=nextDelay();
+    }
+
+    public void setEnemyFactory(EnemyFactory enemyFactory) {
+        this.enemyFactory = enemyFactory;
     }
 
     //responsible for saying how many more enemies than at the start
@@ -106,9 +112,9 @@ public class Spawner{
 
     private Enemy pickEnemy(int frames){
         if(frames>=UFO_START&&random.nextDouble()<UFO_CHANCE){
-            return factory.createUfo();
+            return enemyFactory.createUfo();
         }
-        return factory.createAsteroid();
+        return enemyFactory.createAsteroid();
     }
 
     private boolean tooClose(Entity a,Entity b){

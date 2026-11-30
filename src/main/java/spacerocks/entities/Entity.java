@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import java.util.List;
 
 import spacerocks.GamePanel;
+import spacerocks.entities.enemies.EnemyFactory;
 
 public abstract class Entity {
     protected double x, y, theta;
@@ -84,7 +85,7 @@ public abstract class Entity {
         kill();
     }
 
-    //Powerup effects
+    //powerup effects
     public void giveShield(){
         shield=true;
         hadShield=true;
@@ -140,7 +141,7 @@ public abstract class Entity {
         return 0; //will be overridden
     }
 
-    public List<Entity> breakApart(EntityFactory factory){
+    public List<Entity> breakApart(EnemyFactory factory){
         return List.of(); //asteroid will override
     }
 
@@ -162,7 +163,7 @@ public abstract class Entity {
         }
     }
 
-    //overwritten by ufo, otherwise enemies wont shoot at you
+    //overwritten by ufo, otherwise enemies won't shoot at you
     public List<Bullet> fireAt(Entity target,EntityFactory factory){
         return List.of();
     }

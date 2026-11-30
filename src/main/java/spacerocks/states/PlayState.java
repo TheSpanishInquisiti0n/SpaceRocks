@@ -5,22 +5,25 @@ import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import spacerocks.Fonts;
 import spacerocks.GameContext;
 import spacerocks.SpaceRocks;
 import spacerocks.entities.Bullet;
-import spacerocks.entities.Enemy;
+import spacerocks.entities.enemies.Enemy;
 import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
 import spacerocks.entities.PowerUp;
 import spacerocks.entities.TripleShotEffect;
+import spacerocks.entities.enemies.EnemyFactory;
 
 //this is the class we might put a builder on if we hate ourselves
 public class PlayState implements GameState {
     private final GameContext game;
     private final EntityFactory factory;
+    private final EnemyFactory enemyFactory;
     private final Player player;
     private final List<Entity> entities;
     private final List<Entity> spawned;//for stuff added between frames
@@ -42,6 +45,8 @@ public class PlayState implements GameState {
         entities = new ArrayList<>();
         spawned=new ArrayList<>();
         spawner=new Spawner(factory);
+        enemyFactory = new EnemyFactory(new Random());
+        spawner.setEnemyFactory(enemyFactory);
     }
 
     @Override 
@@ -74,7 +79,7 @@ public class PlayState implements GameState {
         }
         for(Entity entity:entities){
             if(!entity.isAlive()){
-                spawned.addAll(entity.breakApart(factory));
+                spawned.addAll(entity.breakApart(enemyFactory));
             }
         }
         entities.removeIf(entity->!entity.isAlive());

@@ -1,10 +1,13 @@
-package spacerocks.entities;
+package spacerocks.entities.enemies;
 
 import java.awt.Graphics2D;
 import java.util.List;
 import java.util.Random;
 
 import spacerocks.SpaceRocks;
+import spacerocks.entities.Bullet;
+import spacerocks.entities.Entity;
+import spacerocks.entities.EntityFactory;
 
 public class Ufo extends Enemy {
     public static final String SPRITE="/sprites/Ufo2.png";

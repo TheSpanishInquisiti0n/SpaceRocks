@@ -1,5 +1,7 @@
 package spacerocks.entities;
 
+import spacerocks.entities.enemies.Enemy;
+
 import java.awt.Color;
 
 public class SpeedEffect implements PowerEffect{

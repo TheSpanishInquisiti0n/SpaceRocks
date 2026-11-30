@@ -1,9 +1,12 @@
-package spacerocks.entities;
+package spacerocks.entities.enemies;
+
+import spacerocks.entities.Entity;
 
 import java.awt.Graphics2D;
+import java.util.List;
 import java.util.Random;
 
-public abstract class Enemy extends Entity {
+public abstract class Enemy extends spacerocks.entities.Entity {
     protected static double VELOCITY = 2; //not accel, constant
     protected final Random random;
 

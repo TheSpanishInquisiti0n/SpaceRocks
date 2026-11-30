@@ -1,4 +1,6 @@
-package spacerocks.entities;
+package spacerocks.entities.enemies;
+
+import spacerocks.entities.Entity;
 
 import java.util.List;
 import java.util.Random;
@@ -36,7 +38,7 @@ public class Asteroid extends Enemy {
     }
 
     @Override
-    public List<Entity> breakApart(EntityFactory factory){
+    public List<Entity> breakApart(EnemyFactory factory){
         if(child){
             return List.of();//children dont break apart
         }
