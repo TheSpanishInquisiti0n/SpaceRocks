@@ -7,11 +7,7 @@ import java.util.Random;
 import spacerocks.SpaceRocks;
 import spacerocks.entities.enemies.Enemy;
 import spacerocks.entities.Entity;
-import spacerocks.entities.EntityFactory;
-import spacerocks.entities.PowerEffect;
-import spacerocks.entities.ShieldEffect;
-import spacerocks.entities.SpeedEffect;
-import spacerocks.entities.TripleShotEffect;
+import spacerocks.entities.powerups.*;
 import spacerocks.entities.enemies.EnemyFactory;
 import spacerocks.entities.enemies.Ufo;
 
@@ -36,20 +32,17 @@ public class Spawner{
     //chance enemy spawns with a powerup
     public static final double EFFECT_CHANCE=0.2;
 
-    private final EntityFactory factory;
-    private EnemyFactory enemyFactory;
+    private final EnemyFactory enemyFactory;
+    private final PowerupFactory powerupFactory;
     private final Random random;
     private int countdown; //frames until next spawn
     private int powerUpCountdown=POWERUP_START; //same as above but for powers
 
-    public Spawner(EntityFactory factory){
-        this.factory=factory;
-        this.random=factory.getRandom();
-        countdown=nextDelay();
-    }
-
-    public void setEnemyFactory(EnemyFactory enemyFactory) {
+    public Spawner(EnemyFactory enemyFactory, PowerupFactory powerupFactory){
         this.enemyFactory = enemyFactory;
+        this.powerupFactory = powerupFactory;
+        this.random = new Random();
+        countdown=nextDelay();
     }
 
     //responsible for saying how many more enemies than at the start
@@ -83,7 +76,7 @@ public class Spawner{
         }
         powerUpCountdown--;
         if(powerUpCountdown<=0){
-            out.add(factory.createPowerUp(factory.randomDrop()));
+            out.add(powerupFactory.randomPowerUp());
             powerUpCountdown=POWERUP_MIN_DELAY+random.nextInt(POWERUP_MAX_DELAY-POWERUP_MIN_DELAY+1);
         }
         return out;

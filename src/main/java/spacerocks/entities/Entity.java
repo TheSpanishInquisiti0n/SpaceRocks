@@ -6,6 +6,9 @@ import java.util.List;
 
 import spacerocks.GamePanel;
 import spacerocks.entities.enemies.EnemyFactory;
+import spacerocks.entities.powerups.ShieldEffect;
+import spacerocks.entities.powerups.SpeedEffect;
+import spacerocks.entities.powerups.TripleShotEffect;
 
 public abstract class Entity {
     protected double x, y, theta;

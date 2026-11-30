@@ -7,10 +7,10 @@ import java.awt.event.KeyEvent;
 import spacerocks.Fonts;
 import spacerocks.GameContext;
 import spacerocks.GamePanel;
-import spacerocks.entities.ShieldEffect;
-import spacerocks.entities.SpeedEffect;
-import spacerocks.entities.TeleportEffect;
-import spacerocks.entities.TripleShotEffect;
+import spacerocks.entities.powerups.ShieldEffect;
+import spacerocks.entities.powerups.SpeedEffect;
+import spacerocks.entities.powerups.TeleportEffect;
+import spacerocks.entities.powerups.TripleShotEffect;
 
 public class ControlsState implements GameState{
     private static final int SPLIT=GamePanel.WIDTH/2;//keys on left, explanation on right

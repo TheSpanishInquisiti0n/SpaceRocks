@@ -5,7 +5,6 @@ import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import spacerocks.Fonts;
 import spacerocks.GameContext;
@@ -15,8 +14,9 @@ import spacerocks.entities.enemies.Enemy;
 import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
-import spacerocks.entities.PowerUp;
-import spacerocks.entities.TripleShotEffect;
+import spacerocks.entities.powerups.PowerUp;
+import spacerocks.entities.powerups.PowerupFactory;
+import spacerocks.entities.powerups.TripleShotEffect;
 import spacerocks.entities.enemies.EnemyFactory;
 
 //this is the class we might put a builder on if we hate ourselves
@@ -38,15 +38,14 @@ public class PlayState implements GameState {
     private static final boolean SHOW_HITBOXES=false;//for debug
 
 
-    public PlayState(GameContext game, EntityFactory factory){
+    public PlayState(GameContext game, EntityFactory factory, EnemyFactory enemyFactory, PowerupFactory powerupFactory){
         this.game = game;
         this.factory = factory;
+        this.enemyFactory = enemyFactory;
         player = new Player();
         entities = new ArrayList<>();
         spawned=new ArrayList<>();
-        spawner=new Spawner(factory);
-        enemyFactory = new EnemyFactory(new Random());
-        spawner.setEnemyFactory(enemyFactory);
+        spawner=new Spawner(enemyFactory, powerupFactory);
     }
 
     @Override 

@@ -9,6 +9,8 @@ import spacerocks.Fonts;
 import spacerocks.GameContext;
 import spacerocks.GamePanel;
 import spacerocks.entities.EntityFactory;
+import spacerocks.entities.enemies.EnemyFactory;
+import spacerocks.entities.powerups.PowerupFactory;
 
 public class TitleState implements GameState {
     private final GameContext game;
@@ -41,7 +43,7 @@ public class TitleState implements GameState {
     @Override
     public void keyPressed(int keyCode){
         switch(keyCode){
-            case KeyEvent.VK_ENTER->game.setState(new PlayState(game, new EntityFactory(new Random())));
+            case KeyEvent.VK_ENTER->game.setState(new PlayState(game, new EntityFactory(new Random()), new EnemyFactory(new Random()), new PowerupFactory(new Random())));
             case KeyEvent.VK_C->game.setState(new ControlsState(game));
             case KeyEvent.VK_ESCAPE->game.quit();
         }

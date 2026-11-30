@@ -9,6 +9,8 @@ import spacerocks.Fonts;
 import spacerocks.GameContext;
 import spacerocks.GamePanel;
 import spacerocks.entities.EntityFactory;
+import spacerocks.entities.enemies.EnemyFactory;
+import spacerocks.entities.powerups.PowerupFactory;
 
 public class GameOverState implements GameState {
 private final GameContext game;
@@ -42,7 +44,7 @@ private final int score; //from play state
         switch(keyCode){
             case KeyEvent.VK_ENTER -> game.setState(new TitleState(game));
             case KeyEvent.VK_ESCAPE -> game.quit();
-            case KeyEvent.VK_R->game.setState(new PlayState(game, new EntityFactory(new Random())));
+            case KeyEvent.VK_R->game.setState(new PlayState(game, new EntityFactory(new Random()), new EnemyFactory(new Random()), new PowerupFactory(new Random())));
         }
     }
 

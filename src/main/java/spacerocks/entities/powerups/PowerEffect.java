@@ -1,4 +1,6 @@
-package spacerocks.entities;
+package spacerocks.entities.powerups;
+
+import spacerocks.entities.Entity;
 
 import java.awt.Color;
 
