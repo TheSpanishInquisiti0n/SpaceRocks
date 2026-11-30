@@ -20,6 +20,7 @@ public class Fonts{
 
     private static Font load(String path){
         try(InputStream in = Fonts.class.getResourceAsStream(path)){
+            assert in != null;
             return Font.createFont(Font.TRUETYPE_FONT, in);
         }
         catch(IOException | FontFormatException | NullPointerException e){
