@@ -2,7 +2,6 @@ package spacerocks.states;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +17,8 @@ import spacerocks.entities.powerups.PowerUp;
 import spacerocks.entities.powerups.PowerupFactory;
 import spacerocks.entities.powerups.TripleShotEffect;
 import spacerocks.entities.enemies.EnemyFactory;
+import spacerocks.gamepad.Gamepad;
+import spacerocks.gamepad.Key;
 
 //this is the class we might put a builder on if we hate ourselves
 public class PlayState implements GameState {
@@ -67,7 +68,7 @@ public class PlayState implements GameState {
             spawned.addAll(entity.fireAt(player,factory));
         }
         player.update();
-        checkCollisons();
+        checkCollisions();
         if(!player.isAlive()){
             game.setState(new GameOverState(game,score));
             return;
@@ -97,7 +98,7 @@ public class PlayState implements GameState {
         return count;
     }
 
-    private void checkCollisons(){
+    private void checkCollisions(){
         for(Entity entity:entities){
             //bullet collision
             if(entity instanceof Bullet bullet&&bullet.isAlive()){
@@ -170,23 +171,14 @@ public class PlayState implements GameState {
     }
 
     @Override
-    public void keyPressed(int keyCode){
-        switch(keyCode){
-            case KeyEvent.VK_W -> {up = true; player.setThrusting(true);}
-            case KeyEvent.VK_A -> left = true;
-            case KeyEvent.VK_D -> right = true;
-            case KeyEvent.VK_SPACE->shooting=true;
-            case KeyEvent.VK_ESCAPE->game.setState(new PauseState(game, this));
-        }
-    }
-
-    @Override
-    public void keyReleased(int keyCode){
-        switch(keyCode){
-            case KeyEvent.VK_W -> {up = false; player.setThrusting(false);}
-            case KeyEvent.VK_A -> left = false;
-            case KeyEvent.VK_D -> right = false;
-            case KeyEvent.VK_SPACE->shooting=false;
+    public void checkKeys(Gamepad gamepad) {
+        up = gamepad.isKeyPressed(Key.UP);
+        player.setThrusting(up);
+        left = gamepad.isKeyPressed(Key.LEFT);
+        right = gamepad.isKeyPressed(Key.RIGHT);
+        shooting = gamepad.isKeyPressed(Key.SHOOT);
+        if (gamepad.isKeyPressed(Key.ESCAPE)) {
+            game.setState(new PauseState(game, this));
         }
     }
 }
