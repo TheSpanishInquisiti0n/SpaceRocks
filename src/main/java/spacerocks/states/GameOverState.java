@@ -2,14 +2,10 @@ package spacerocks.states;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.util.Random;
 
 import spacerocks.Fonts;
 import spacerocks.GameContext;
 import spacerocks.GamePanel;
-import spacerocks.entities.EntityFactory;
-import spacerocks.entities.enemies.EnemyFactory;
-import spacerocks.entities.powerups.PowerupFactory;
 import spacerocks.gamepad.Gamepad;
 import spacerocks.gamepad.Key;
 
@@ -43,13 +39,13 @@ private final int score; //from play state
     @Override
     public void checkKeys(Gamepad gamepad) {
         if (gamepad.isKeyPressedSingleTrigger(Key.ENTER)) {
-            game.setState(new TitleState(game));
+            game.setState("title");
         }
         if (gamepad.isKeyPressedSingleTrigger(Key.ESCAPE)) {
             game.quit();
         }
         if (gamepad.isKeyPressedSingleTrigger(Key.RESTART)) {
-            game.setState(new PlayState(game, new EntityFactory(new Random()), new EnemyFactory(new Random()), new PowerupFactory(new Random())));
+            game.setState("play");
         }
     }
 }

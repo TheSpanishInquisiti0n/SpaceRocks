@@ -9,25 +9,22 @@ import spacerocks.GamePanel;
 import spacerocks.gamepad.Gamepad;
 import spacerocks.gamepad.Key;
 
-public class PauseState implements GameState {
+public class PauseState extends DecoratedGameState {
     private static final Color DIM = new Color(0,0,0,150);//see through #000000 black
-    private final GameContext game;
-    private final PlayState paused;
     private boolean egg=false;
 
-    public PauseState(GameContext game, PlayState paused){
-        this.game = game;
-        this.paused=paused;
+    public PauseState(GameContext game, GameState inner){
+        super(game, inner);
     }
 
     @Override 
     public void update(){
-        //put something in here if we want all the timers to geek
+        // we specifically don't want anything to update (or it wouldn't be paused)
     }
     
     @Override 
     public void draw(Graphics2D g){
-        paused.draw(g); //game in background
+        super.draw(g); //game in background
         g.setColor(DIM);
         g.fillRect(0, 0, GamePanel.WIDTH, GamePanel.HEIGHT);
         g.setColor(Color.WHITE);
@@ -43,10 +40,10 @@ public class PauseState implements GameState {
     @Override
     public void checkKeys(Gamepad gamepad){
         if (gamepad.isKeyPressedSingleTrigger(Key.ESCAPE)) {
-            game.setState(paused);
+            game.resume();
         }
         egg = gamepad.isKeyPressed(Key.EGG);
         // this is okay to do because we've already unset escape if it was pressed
-        paused.checkKeys(gamepad);
+        super.checkKeys(gamepad);
     }
 }

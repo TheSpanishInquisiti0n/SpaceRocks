@@ -72,7 +72,7 @@ public class ControlsState implements GameState{
     @Override
     public void checkKeys(Gamepad gamepad) {
         if (gamepad.isKeyPressedSingleTrigger(Key.ESCAPE) || gamepad.isKeyPressedSingleTrigger(Key.ENTER)) {
-            game.setState(new TitleState(game));
+            game.setState("title");
         }
     }
 }

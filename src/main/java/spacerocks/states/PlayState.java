@@ -70,7 +70,7 @@ public class PlayState implements GameState {
         player.update();
         checkCollisions();
         if(!player.isAlive()){
-            game.setState(new GameOverState(game,score));
+            game.setState("gameover");
             return;
         }
         frames++;
@@ -178,7 +178,11 @@ public class PlayState implements GameState {
         right = gamepad.isKeyPressed(Key.RIGHT);
         shooting = gamepad.isKeyPressed(Key.SHOOT);
         if (gamepad.isKeyPressedSingleTrigger(Key.ESCAPE)) {
-            game.setState(new PauseState(game, this));
+            game.pause();
         }
+    }
+
+    public int getScore(){
+        return score;
     }
 }
