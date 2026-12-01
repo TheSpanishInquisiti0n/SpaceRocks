@@ -11,18 +11,19 @@ public class EnemyFactory {
         this.random = random;
     }
 
-    public Asteroid createAsteroid(){
-        return new Asteroid(enemyBuilder(Asteroid.SPRITE,Asteroid.SIZE),random,false);
+    public Asteroid createAsteroid(int layer){
+        return new Asteroid(enemyBuilder(Asteroid.SPRITE, Asteroid.BASE_SIZE << layer), random, layer);
     }
 
     public Asteroid createChildAsteroid(Asteroid parent,double heading){
-        double speed=Math.hypot(parent.getDx(),parent.getDy());
+        double speed = Math.hypot(parent.getDx(),parent.getDy());
+        int layer = parent.getLayer() - 1;
         Asteroid child=new Asteroid(new Entity.Builder()
                 .sprite(Asteroid.SPRITE)
-                .size(Asteroid.CHILD_SIZE)
+                .size(Asteroid.BASE_SIZE << layer)
                 .position(parent.getX(), parent.getY())
                 .launch(heading,speed),
-                random,true);
+                random, layer);
         child.inheritEffects(parent);
         return child;
     }

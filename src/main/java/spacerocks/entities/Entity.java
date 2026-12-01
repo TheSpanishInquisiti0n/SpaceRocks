@@ -21,8 +21,10 @@ public abstract class Entity {
     protected boolean shield=false;
     protected boolean hadShield=false;
     protected boolean fast=false;
+    protected Builder b;
     
     protected Entity(Builder b){
+        this.b = b;
         x=b.x;
         y=b.y;
         theta=b.theta;

@@ -31,6 +31,8 @@ public class Spawner{
     public static final int POWERUP_MAX_DELAY=60*SpaceRocks.FPS;
     //chance enemy spawns with a powerup
     public static final double EFFECT_CHANCE=0.2;
+    // asteroid size and ramp up
+    public static final int MAX_LAYER = 5;
 
     private final EnemyFactory enemyFactory;
     private final PowerupFactory powerupFactory;
@@ -107,7 +109,7 @@ public class Spawner{
         if(frames>=UFO_START&&random.nextDouble()<UFO_CHANCE){
             return enemyFactory.createUfo();
         }
-        return enemyFactory.createAsteroid();
+        return enemyFactory.createAsteroid(random.nextInt(currentMaxLayer(frames)));
     }
 
     private boolean tooClose(Entity a,Entity b){
@@ -116,5 +118,10 @@ public class Spawner{
 
     private int nextDelay(){
         return MIN_DELAY+random.nextInt(MAX_DELAY-MIN_DELAY+1);
+    }
+
+    // allow for larger asteroids to spawn as the game progresses
+    private int currentMaxLayer(int frames) {
+        return Math.min((int) (Math.floor(Math.log(frames + 1)) + 1), MAX_LAYER + 1);
     }
 }

@@ -7,17 +7,15 @@ import java.util.Random;
 
 public class Asteroid extends Enemy {
     public static final String SPRITE="/sprites/Asteroid.png";
-    public static final int SIZE=30;
-    public static final int CHILD_SIZE=15;
-    public static final int POINTS=100;
-    public static final int CHILD_POINTS=50;
+    public static final int BASE_SIZE=15;
+    public static final int BASE_POINTS=50;
     public static final double SPLIT_ANGLE=Math.toRadians(45);
 
-    private final boolean child;
+    private final int layer;
 
-    public Asteroid(Builder b, Random random, boolean child){
+    public Asteroid(Builder b, Random random, int layer){
         super(b,random); 
-        this.child=child;
+        this.layer = layer;
     }
 
     void inheritEffects(Asteroid parent){
@@ -28,23 +26,23 @@ public class Asteroid extends Enemy {
         refreshTint();
     }
 
-    public boolean isChild(){
-        return child;
-    }
-
     @Override
     public int getPoints(){
-        return child?CHILD_POINTS:POINTS;
+        return BASE_POINTS << layer;
     }
 
     @Override
     public List<Entity> breakApart(EnemyFactory factory){
-        if(child){
+        if(layer == 0) {
             return List.of();//children dont break apart
         }
         return List.of(
             factory.createChildAsteroid(this,theta+SPLIT_ANGLE),
             factory.createChildAsteroid(this,theta-SPLIT_ANGLE)
         );
+    }
+
+    public int getLayer() {
+        return layer;
     }
 }
