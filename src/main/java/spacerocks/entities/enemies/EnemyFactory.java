@@ -28,8 +28,33 @@ public class EnemyFactory {
         return child;
     }
 
+    public Asteroid cloneAsteroid(Asteroid parent){
+        double speed = Math.hypot(parent.getDx(),parent.getDy());
+        int layer = parent.getLayer();
+        double heading = parent.getTheta();
+        Asteroid child = new Asteroid(new Entity.Builder()
+                .sprite(Asteroid.SPRITE)
+                .size(Asteroid.BASE_SIZE << layer)
+                .position(random.nextDouble(GamePanel.WIDTH), random.nextDouble(GamePanel.HEIGHT))
+                .setClone()
+                .launch(heading, speed),
+                random, layer);
+        child.inheritEffects(parent);
+        return child;
+    }
+
     public Ufo createUfo(){
         return new Ufo(enemyBuilder(Ufo.SPRITE,Ufo.SIZE),random);
+    }
+
+    public Ufo cloneUfo(Ufo parent){
+        double heading = parent.getTheta();
+        Ufo clone = new Ufo(enemyBuilder(Ufo.SPRITE, Ufo.SIZE)
+                .setClone()
+                .launch(heading, Enemy.VELOCITY)
+                , random);
+        clone.inheritEffects(parent);
+        return clone;
     }
 
     private Entity.Builder enemyBuilder(String path,int size){

@@ -9,7 +9,7 @@ import java.util.Random;
 public class PowerupFactory {
     private final Random random;
     private static final int MARGIN=40;//min pixels away from edge
-    private final List<String> powerupTypes = List.of("shield", "triple", "teleport");
+    private final List<String> powerupTypes = List.of("clone");
 
     public PowerupFactory(Random random){
         this.random = random;
@@ -20,6 +20,7 @@ public class PowerupFactory {
             case "shield" -> new ShieldEffect();
             case "triple" -> new TripleShotEffect();
             case "teleport" -> new TeleportEffect(randomX(), randomY());
+            case "clone" -> new CloneEffect(randomX(), randomY());
             default -> throw new IllegalArgumentException("Unknown powerup type: " + type);
         };
     }
@@ -42,7 +43,9 @@ public class PowerupFactory {
     private double randomX(){
         return MARGIN+random.nextDouble(GamePanel.WIDTH-2*MARGIN);
     }
-    public double randomY(){
+    private double randomY(){
         return MARGIN+random.nextDouble(GamePanel.HEIGHT-2*MARGIN);
     }
 }
+
+

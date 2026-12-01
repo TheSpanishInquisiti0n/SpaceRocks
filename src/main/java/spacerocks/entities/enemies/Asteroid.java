@@ -18,14 +18,6 @@ public class Asteroid extends Enemy {
         this.layer = layer;
     }
 
-    void inheritEffects(Asteroid parent){
-        if(parent.hadShield){
-            giveShield();
-        }
-        fast=parent.fast;
-        refreshTint();
-    }
-
     @Override
     public int getPoints(){
         return BASE_POINTS << layer;

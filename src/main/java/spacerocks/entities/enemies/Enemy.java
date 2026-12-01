@@ -6,7 +6,7 @@ import java.awt.Graphics2D;
 import java.util.List;
 import java.util.Random;
 
-public abstract class Enemy extends spacerocks.entities.Entity {
+public abstract class Enemy extends Entity {
     protected static double VELOCITY = 2; //not accel, constant
     protected final Random random;
 
@@ -33,5 +33,13 @@ public abstract class Enemy extends spacerocks.entities.Entity {
     @Override 
     public boolean willWrap(){
         return true;
+    }
+
+    public void inheritEffects(Enemy parent){
+        if(parent.hadShield){
+            giveShield();
+        }
+        fast=parent.fast;
+        refreshTint();
     }
 }

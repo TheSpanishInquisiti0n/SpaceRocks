@@ -6,6 +6,7 @@ import java.util.List;
 
 import spacerocks.GamePanel;
 import spacerocks.entities.enemies.EnemyFactory;
+import spacerocks.entities.powerups.CloneEffect;
 import spacerocks.entities.powerups.ShieldEffect;
 import spacerocks.entities.powerups.SpeedEffect;
 import spacerocks.entities.powerups.TripleShotEffect;
@@ -21,6 +22,7 @@ public abstract class Entity {
     protected boolean shield=false;
     protected boolean hadShield=false;
     protected boolean fast=false;
+    protected boolean isClone;
     protected Builder b;
     
     protected Entity(Builder b){
@@ -32,6 +34,7 @@ public abstract class Entity {
         dy=b.dy;
         dtheta=b.dtheta;
         sprite=new Sprite(b.path,b.size);
+        isClone = b.isClone;
         double radius=b.radius;
         if(radius<0){
             radius=HITBOX_SCALE*(sprite.getWidth()+sprite.getHeight())/4.0;
@@ -130,6 +133,9 @@ public abstract class Entity {
         if(fast){
             return SpeedEffect.COLOR;
         }
+        if (isClone) {
+            return CloneEffect.COLOR;
+        }
         return null;
     }
 
@@ -189,6 +195,7 @@ public abstract class Entity {
     public abstract boolean willWrap();
 
     public static class Builder{
+        private boolean isClone;
         private double x=GamePanel.WIDTH/2.0;
         private double y=GamePanel.HEIGHT/2.0;
         private double theta=0,dx=0,dy=0,dtheta=0;
@@ -237,6 +244,11 @@ public abstract class Entity {
 
         public Builder size(int size){
             this.size=size;
+            return this;
+        }
+
+        public Builder setClone(){
+            this.isClone=true;
             return this;
         }
     }

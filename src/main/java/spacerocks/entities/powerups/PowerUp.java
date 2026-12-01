@@ -32,8 +32,8 @@ public class PowerUp extends Entity {
         sprite.draw(g, x, y, theta);
     }
 
-    public void doPower(Entity e){
-        powerEffect.apply(e);
+    public void doPower(Entity e, PowerupContext ctx){
+        powerEffect.apply(e, ctx);
         kill();
     }
 

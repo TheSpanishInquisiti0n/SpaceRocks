@@ -14,6 +14,7 @@ import spacerocks.entities.Entity;
 import spacerocks.entities.EntityFactory;
 import spacerocks.entities.Player;
 import spacerocks.entities.powerups.PowerUp;
+import spacerocks.entities.powerups.PowerupContext;
 import spacerocks.entities.powerups.PowerupFactory;
 import spacerocks.entities.powerups.TripleShotEffect;
 import spacerocks.entities.enemies.EnemyFactory;
@@ -29,8 +30,9 @@ public class PlayState implements GameState {
     private final List<Entity> entities;
     private final List<Entity> spawned;//for stuff added between frames
     private final Spawner spawner;
+    private final PowerupContext powerupContext = new PowerupContext(this);
     private int score=0;
-    private int frames=0; 
+    private int frames=0;
     //edge case if you survive for 1.14 years straight the game will overflow
     //I would really love to see you fucking try
 
@@ -119,13 +121,13 @@ public class PlayState implements GameState {
 
     private void checkPowerUp(PowerUp powerUp){
         if(powerUp.collidesWith(player)){
-            powerUp.doPower(player);
+            powerUp.doPower(player, powerupContext);
             score+=PowerUp.POINTS;
             return;
         }
         for(Entity entity:entities){
             if(entity.canBeHit()&&entity.isAlive()&&powerUp.collidesWith(entity)){
-                powerUp.doPower(entity);
+                powerUp.doPower(entity, powerupContext);
                 return;
             }
         }
@@ -184,5 +186,17 @@ public class PlayState implements GameState {
 
     public int getScore(){
         return score;
+    }
+
+    public EnemyFactory getEnemyFactory() {
+        return enemyFactory;
+    }
+
+    public EntityFactory getFactory() {
+        return factory;
+    }
+
+    public void addEntity(Entity e){
+        spawned.add(e);
     }
 }
