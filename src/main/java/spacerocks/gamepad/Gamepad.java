@@ -8,18 +8,24 @@ public class Gamepad {
     // make holding not retrigger single trigger keys
     private final Set<Key> blocklist = new HashSet<>();
 
-    public void keyPressed(int keyCode){
-        Key key = KeyMap.map(keyCode);
+    public void keyPressed(Key key) {
         if (blocklist.contains(key)) {
             return;
         }
         keys.add(key);
     }
 
-    public void keyReleased(int keyCode){
-        Key key = KeyMap.map(keyCode);
+    public void keyPressed(int keyCode) {
+        keyPressed(KeyMap.map(keyCode));
+    }
+
+    public void keyReleased(Key key) {
         keys.remove(key);
         blocklist.remove(key);
+    }
+
+    public void keyReleased(int keyCode) {
+        keyReleased(KeyMap.map(keyCode));
     }
 
     public Set<Key> getKeys(){
@@ -36,5 +42,11 @@ public class Gamepad {
         keys.remove(key);
         if (pressed) blocklist.add(key);
         return pressed;
+    }
+
+    // for testing
+    public void clearKeys() {
+        keys.clear();
+        blocklist.clear();
     }
 }
